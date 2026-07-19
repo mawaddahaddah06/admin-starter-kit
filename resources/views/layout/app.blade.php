@@ -230,16 +230,13 @@
     <script src="{{ asset('niceadmin/vendor/apexcharts/apexcharts.min.js') }}"></script>
     <script src="{{ asset('niceadmin/vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
     <script src="{{ asset('niceadmin/vendor/tinymce/tinymce.min.js') }}"></script>
-    <script src="{{ asset('niceadmin/vendor/select2/js/select2.min.js') }}"></script>
+    <script src="{{ asset('niceadmin/vaeendor/select2/js/select2.min.js') }}"></script>
 
     <!-- Template Main JS File -->
     <script src="{{ asset('niceadmin/js/main.js') }}"></script>
 
     <script>
-        new DataTable('#data-table', {
-            pageLength: 5,
-            lengthMenu: [5, 10, 25, 50, 100]
-        });
+        new DataTable('#data-table');
 
         $('.form').parsley({
             errorClass: 'is-invalid text-red',
