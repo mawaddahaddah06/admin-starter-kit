@@ -4,8 +4,6 @@
 <head>
     <meta charset="utf-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
-
-    <title>{{ $title }}</title>
     <meta content="" name="description">
     <meta content="" name="keywords">
     <meta content="" name="author">
@@ -217,47 +215,52 @@
     <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i
             class="bi bi-arrow-up-short"></i></a>
 
+    {{-- modal  delete --}}
+    <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <form action="" method="POST" id="form-delete">
+                    @method('DELETE')
+                    @csrf
+                    <div class="modal-body">
+                        <p>Anda Yakin Ingin Menghapus Data Ini?</p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn btn-primary">Lanjutkan</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
     @stack('modals')
 
     <!-- add on -->
-    <script src="{{ asset('niceadmin/vendor/jquery/jquery-3.7.1.min.js') }}"></script>
-    <script src="{{ asset('niceadmin/vendor/parsley/parsley.min.js') }}"></script>
-    <script src="{{ asset('niceadmin/vendor/sweetalert2/sweetalert2@11') }}"></script>
-    <script src="{{ asset('niceadmin/vendor/dataTables/js/dataTables.js') }}"></script>
-    <script src="{{ asset('niceadmin/vendor/dataTables/js/dataTables.bootstrap5.js') }}"></script>
+    @@ -258,9 +277,29 @@
+    theme: 'bootstrap-5',
+    width: "100%",
+    })
 
-    <!-- Vendor JS Files -->
-    <script src="{{ asset('niceadmin/vendor/apexcharts/apexcharts.min.js') }}"></script>
-    <script src="{{ asset('niceadmin/vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
-    <script src="{{ asset('niceadmin/vendor/tinymce/tinymce.min.js') }}"></script>
-    <script src="{{ asset('niceadmin/vaeendor/select2/js/select2.min.js') }}"></script>
+    let flashSuccess = "{{ session('success') ?? '' }}"
+    if (flashSuccess) {
+    Swal.fire({
+    title: "SELESAI!",
+    text: flashSuccess,
+    icon: "success",
+    timer: 1500,
+    showConfirmButton: false,
+    });
+    }
 
-    <!-- Template Main JS File -->
-    <script src="{{ asset('niceadmin/js/main.js') }}"></script>
-
-    <script>
-        new DataTable('#data-table');
-
-        $('.form').parsley({
-            errorClass: 'is-invalid text-red',
-            successClass: 'is-valid',
-            errorsWrapper: '<span class="invalid-feedback"></span>',
-            errorTemplate: '<span></span>',
-            trigger: 'change'
-        });
-
-        $('#upload').on('change', function(event) {
-            $('#preview').attr('src', URL.createObjectURL(event.target.files[0]));
-        })
-
-        $('#upload-2').on('change', function(event) {
-            $('#preview-2').attr('src', URL.createObjectURL(event.target.files[0]));
-        })
-
-        $('.select2-default').select2({
-            theme: 'bootstrap-5',
-            width: "100%",
-        })
+    let flashError = "{{ session('error') ?? '' }}"
+    if (flashError) {
+    Swal.fire({
+    icon: "error",
+    title: "Astaga...",
+    text: flashError,
+    });
+    }
     </script>
     @stack('scripts')
 
